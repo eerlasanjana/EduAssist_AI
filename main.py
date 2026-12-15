@@ -1,7 +1,10 @@
 from fastapi import FastAPI, Query
-
+from pydantic import BaseModel, Field
 app = FastAPI()
-
+class Student(BaseModel):
+    name: str
+    age: int = Field(gt=0, lt=100)
+    marks: int = Field(ge=0, le=100)
 @app.get("/")
 def home():
     return {"message": "Welcome to EduAssist AI!"}
@@ -25,4 +28,10 @@ def get_students(
         "minimum_age": age_gt,
         "marks": marks,
         "name": name
+    }
+@app.post("/students/register")
+def create_student(student: Student):
+    return {
+        "message": "Student registered successfully",
+        "student": student
     }
