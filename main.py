@@ -29,9 +29,10 @@ def get_students(
         "marks": marks,
         "name": name
     }
-@app.post("/students/register")
+class StudentResponse(BaseModel):
+    name: str
+    age: int
+    marks: int
+@app.post("/students/register", response_model=StudentResponse)
 def create_student(student: Student):
-    return {
-        "message": "Student registered successfully",
-        "student": student
-    }
+    return student
